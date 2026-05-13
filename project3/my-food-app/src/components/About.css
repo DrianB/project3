@@ -1,0 +1,55 @@
+.about-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    /* background: #fff8f2;
+    color: #333; */
+}
+
+.about-content {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+.about-content h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: #d35400;
+}
+
+.about-content h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: #5a4a35;
+}
+
+.about-content p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  line-height: 1.8;
+  color: #4a4a4a;
+}
+
+.about-motto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff1e6;
+    border-left: 4px solid #f39c12;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #7a4d25;
+}
