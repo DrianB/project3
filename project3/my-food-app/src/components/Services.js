@@ -4,41 +4,65 @@ import './Services.css';
 const Services = () => {
   const offerings = [
     {
-      title: 'Full-Event Catering',
-      description: 'Complete event planning support with custom menus, professional staff, plated service or buffet options, and seamless execution from start to finish.',
+      title: 'Signature Event Catering',
+      description: 'Full-service catering for weddings, galas, and corporate receptions with elegant plating, premium staffing, and seamless delivery.',
     },
     {
-      title: 'Classic Buffet Setup',
-      description: 'A beautifully arranged buffet with fresh hot dishes, sides, salads, and breads, designed for easy self-service and guest satisfaction.',
+      title: 'Curated Buffet Experiences',
+      description: 'Beautifully designed buffet presentations featuring fresh seasonal ingredients and thoughtful menu pairings.',
     },
     {
-      title: 'Packed Meals',
-      description: 'Individually packaged meals for on-the-go comfort and convenience, ideal for team lunches, school events, and outdoor gatherings.',
+      title: 'Executive Meal Packages',
+      description: 'Convenient packed meals created for business lunches, team events, and private gatherings with a refined touch.',
     },
     {
-      title: 'Party Tray Delivery',
-      description: 'Tray delivery service with ready-to-serve platters, appetizers, sandwiches, and desserts for quick setup and guest-friendly sharing.',
+      title: 'Luxury Tray Service',
+      description: 'Ready-to-serve platters and gourmet trays delivered with professional setup for effortless guest enjoyment.',
     },
   ];
 
   return (
     <section className="services-page">
-      <div className="services-header">
-        <h2>Our Catering Services</h2>
-        <p>
-          Whether you need an elegant full event, a casual buffet, individually packed meals, or a tray drop-off, our catering options
-          are designed to make every gathering delicious and effortless.
-        </p>
+      <div className="services-hero">
+        <div className="services-copy">
+          <span className="eyebrow">Signature Services</span>
+          <h1>Premium catering solutions crafted for unforgettable events</h1>
+          <p>
+            From intimate private celebrations to large-scale corporate functions, Monreal Catering delivers refined flavors,
+            graceful presentation, and exceptional attention to detail for every occasion.
+          </p>
+        </div>
+        <div className="services-callout">
+          <div className="callout-card">
+            <h3>Event Experts</h3>
+            <p>Experienced planners and service staff ensure each detail is executed flawlessly.</p>
+          </div>
+          <div className="callout-card">
+            <h3>Custom Menus</h3>
+            <p>Menus tailored to your preferences, dietary needs, and seasonal availability.</p>
+          </div>
+        </div>
       </div>
 
-      <div className="service-grid">
+      <section className="service-grid">
         {offerings.map((service) => (
           <article key={service.title} className="service-card">
-            <h3>{service.title}</h3>
+            <h2>{service.title}</h2>
             <p>{service.description}</p>
           </article>
         ))}
-      </div>
+      </section>
+
+      <section className="services-detail">
+        <div className="detail-card">
+          <h2>Dedicated planning</h2>
+          <p>Every package includes personalized consultation and menu guidance so your event reflects your vision with precision.</p>
+        </div>
+        <div className="detail-card">
+          <h2>Refined presentation</h2>
+          <p>Beautiful plating, elegant decor accents, and stylish service elevate every moment from welcome to farewell.</p>
+        </div>
+      </section>
     </section>
   );
 };

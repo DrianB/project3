@@ -5,6 +5,9 @@ function Order() {
   const [form, setForm] = useState({
     eventName: '',
     eventAddress: '',
+    email: '',
+    guests: '',
+    message: '',
     date: '',
     time: ''
   });
@@ -79,99 +82,125 @@ function Order() {
     <div className="order" id="order">
       <h1>Place Your Order</h1>
 
-      <form className="order-form" onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="eventName">Event Name</label>
+      <div className="order-content">
+        <form className="order-form" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="eventName">Event Name</label>
+            <input
+              type="text"
+              id="eventName"
+              name="eventName"
+              value={form.eventName}
+              onChange={handleFormChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="eventAddress">Event Address</label>
+            <input
+              type="text"
+              id="eventAddress"
+              name="eventAddress"
+              value={form.eventAddress}
+              onChange={handleFormChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+          <label htmlFor="email">Email</label>
           <input
-            type="text"
-            id="eventName"
-            name="eventName"
-            value={form.eventName}
+            type="email"
+            id="email"
+            name="email"
+            value={form.email}
             onChange={handleFormChange}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="eventAddress">Event Address</label>
+          <label htmlFor="guests">Number of Guests</label>
           <input
-            type="text"
-            id="eventAddress"
-            name="eventAddress"
-            value={form.eventAddress}
+            type="number"
+            id="guests"
+            name="guests"
+            min="1"
+            value={form.guests}
             onChange={handleFormChange}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="date">Date</label>
-          <input
-            type="date"
-            id="date"
-            name="date"
-            value={form.date}
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            value={form.message}
             onChange={handleFormChange}
-            required
+            rows="4"
+            placeholder="Add any special requests or event details"
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="time">Time</label>
-          <input
-            type="time"
-            id="time"
-            name="time"
-            value={form.time}
-            onChange={handleFormChange}
-            required
-          />
-        </div>
+            <input
+              type="time"
+              id="time"
+              name="time"
+              value={form.time}
+              onChange={handleFormChange}
+              required
+            />
+          </div>
 
-        <button type="submit" className="submit-btn">Submit Order</button>
-      </form>
+          <button type="submit" className="submit-btn">Submit Order</button>
+        </form>
 
-      <div className="cart-container">
-        <h2>Your Cart</h2>
-        
-        {cart.length === 0 ? (
-          <p className="empty-cart">Your cart is empty. Add items from the menu!</p>
-        ) : (
-          <>
-            <div className="cart-items">
-              {cart.map((item) => (
-                <div key={item.id} className="cart-item">
-                  <img src={item.image} alt={item.name} />
-                  <div className="cart-item-details">
-                    <h3>{item.name}</h3>
-                    <p className="cart-item-price">₱{item.price}</p>
+        <div className="cart-container">
+          <h2>Your Cart</h2>
+          
+          {cart.length === 0 ? (
+            <p className="empty-cart">Your cart is empty. Add items from the menu!</p>
+          ) : (
+            <>
+              <div className="cart-items">
+                {cart.map((item) => (
+                  <div key={item.id} className="cart-item">
+                    <img src={item.image} alt={item.name} />
+                    <div className="cart-item-details">
+                      <h3>{item.name}</h3>
+                      <p className="cart-item-price">₱{item.price}</p>
+                    </div>
+                    <div className="cart-item-controls">
+                      <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
+                      <span className="quantity">{item.quantity}</span>
+                      <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+                    </div>
+                    <div className="cart-item-total">
+                      ₱{item.price * item.quantity}
+                    </div>
+                    <button 
+                      className="remove-btn" 
+                      onClick={() => removeFromCart(item.id)}
+                    >
+                      Remove
+                    </button>
                   </div>
-                  <div className="cart-item-controls">
-                    <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
-                    <span className="quantity">{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
-                  </div>
-                  <div className="cart-item-total">
-                    ₱{item.price * item.quantity}
-                  </div>
-                  <button 
-                    className="remove-btn" 
-                    onClick={() => removeFromCart(item.id)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <div className="cart-summary">
-              <div className="cart-total">
-                <h3>Total: ₱{getTotalPrice().toFixed(2)}</h3>
+                ))}
               </div>
-              <button className="clear-cart-btn" onClick={clearCart}>Clear Cart</button>
-            </div>
-          </>
-        )}
+
+              <div className="cart-summary">
+                <div className="cart-total">
+                  <h3>Total: ₱{getTotalPrice().toFixed(2)}</h3>
+                </div>
+                <button className="clear-cart-btn" onClick={clearCart}>Clear Cart</button>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
